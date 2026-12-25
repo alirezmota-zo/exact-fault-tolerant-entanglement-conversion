@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite the exact manuscript."
+title: "Arithmetic obstructions to exact fault-tolerant local entanglement conversion"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-25
+repository-code: "https://github.com/alirezmota-zo/exact-fault-tolerant-entanglement-conversion"
+url: "https://github.com/alirezmota-zo/exact-fault-tolerant-entanglement-conversion"
+license: CC-BY-4.0
+keywords:
+  - Clifford+T
+  - quantum entanglement conversion
+  - local operations and classical communication
+  - weighted GHZ states
+  - arithmetic invariants
+  - exact quantum synthesis
+  - catalysis
+  - dyadic linear programming
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Arithmetic obstructions to exact fault-tolerant local entanglement conversion"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  notes: "Unrefereed preprint, 25 December 2026. AI assistance disclosed in the manuscript."
+  url: "https://github.com/alirezmota-zo/exact-fault-tolerant-entanglement-conversion"

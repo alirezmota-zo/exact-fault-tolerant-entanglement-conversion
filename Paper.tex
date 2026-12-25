@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage{hyperref}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Arithmetic obstructions to exact fault-tolerant local entanglement conversion}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{}
+\makeatletter
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{m}{n}{<->rm-lmr10}{}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<->rm-lmbx10}{}
+\input{omslmsy.fd}
+\DeclareFontShape{OMS}{lmsy}{m}{n}{<->lmsy10}{}
+\input{omllmm.fd}
+\DeclareFontShape{OML}{lmm}{m}{it}{<->lmmi10}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text"}{}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+Continuous local quantum operations do not determine the attainability or cost of exact conversion under a finite elementary gate library. We prove an exact decision theorem for arbitrary positive rational weighted GHZ tensors: the finite Clifford+$T$ supremum of heralded exact success equals the continuous-LOCC linear-programming optimum, and that optimum is attained if and only if its explicitly specified arithmetic optimal face has a dyadic point. Rational linear programming and integer Smith normal form decide the condition, without an a priori gate or ancilla bound. When the optimum is unattainable, the worst-case non-Clifford gate count needed to approach it within probability $\delta$ is sharply $\Theta(\log(1/\delta))$ for the fixed instance; no target-state approximation is used. For a broader class of multipartite states, a homogeneous invariant and the product formula give an all-place lower bound on exact successful-branch $T$ count and a quantitative failure floor even with unrestricted free Clifford gates. Explicit same-norm examples show finite-prime obstructions beyond cut Smith data. For arbitrary pure target rays over the gate coefficient field, we completely characterize deterministic finite conversion from a maximally entangled source, in any gate-accessible Schmidt basis: the normalized target projector must be integral in the dyadic gate ring. This criterion survives arbitrary exact-return CM catalysts. A phase-kickback example shows why the target-field restriction matters. For bipartite Bell dilution, full-rank exact-return catalysts over the gate field cannot remove the obstruction, and the matching total and T-only cost is $\Theta(n\log(b_1^2+b_2^2)+\log(1/\varepsilon))$ uniformly in their dimension and coefficients. A second family built from primitive integral orthogonal bases has identical ordinary local-unitary and all cut Schmidt and Smith data, yet cannot be converted deterministically in a finite exact Clifford+$T$ tree in either direction. Its sharp worst-case total and $T$-only gate complexities are $\Theta(nk\log M+\log(1/\varepsilon))$ for exact success at least $1-\varepsilon$ on $n$ copies at $k$ parties, by matching arithmetic lower bounds and known exact synthesis with repeat-until-success. The physical gate results do not impose rational projective directions on successful branches. Separate appendices establish rational-projective finite-prime Pareto laws and threshold decision for bounded-content branches and separable completions. Finite-place efficiencies are lattice quantities, not probabilities.
+\end{abstract}
+\section{Exact local-gate model and overview}
+We consider pure multipartite states on fixed local qubit registers and finite trees of local circuits over Clifford+$T$, with computational-basis preparations and readouts, local clean ancillary qubits, and classical feed-forward. A refined successful leaf must output exactly the prescribed target ray; its probability is the ordinary Born probability. The failure outputs are unconstrained. We allow arbitrary free Clifford operations when counting T or $T^\dagger$ gates, and separately count all gates or Hadamard gates where stated. No auxiliary arbitrary magic states are supplied. Exact success with probability close to one is distinct from deterministic success, and also distinct from approximate target-state synthesis. A catalyst may be supplied only in the explicitly stated results concerning its exact return.
+
+The gate coefficient field separates elementary-gate restrictions from ordinary continuous local operations. We first exhibit a same-LU, same-cut-data family with a strict finite-prime content obstruction (Section~\ref{sec:orthogonal}); its finite-gate costs are sharply characterized in Section~\ref{sec:gates}. The scalar output content of a rational product branch means the absolute scalar after using primitive integral representatives of the local factors and source and target; the full rational-projective setup is deferred to Appendix~\ref{app:rational}. Section~\ref{sec:decision-gates} determines the exact success optimum, its finite-gate attainment and the rate of approach to an unattained optimum for all positive rational weighted GHZ states. Section~\ref{sec:git} extends the lower bounds by homogeneous polynomial invariants and the product formula; Section~\ref{sec:bipartite} proves the catalyst-stable determinant bound and exact bipartite dilution complexity; Section~\ref{sec:maximal} gives the complete arbitrary-target field criterion for maximally entangled sources. These finite-gate theorems do not restrict successful physical local factors to rational projective directions.
+
+Appendices~\ref{app:rational}--E study the separate rational-projective local-filter model, its finite-prime Pareto envelope, finite-budget branch and separable threshold decision, and the distinction between successful subchannels and complete separable instruments. That part of the program was motivated by the arithmetic tensor geometry preprints of OpenAI \cite{oai11,oai14}, which concern different planar wire and approximation comparison problems. Finite-place quantities encode arithmetic lattice information; they are not physical probabilities.
+
+\input{orthogonal-insert.tex}
+\input{gate-insert.tex}
+\input{decision-insert.tex}
+\input{invariant-insert.tex}
+\input{bipartite-insert.tex}
+\input{maximal-insert.tex}
+\appendix
+\section{Rational projective efficiencies and weighted GHZ Pareto envelope}\label{app:rational}
+Fix coordinate spaces $\Q^{n_i}$ and $\Q^{m_i}$ with their standard integral lattices and real orthonormal embeddings. A local direction is a nonzero rational matrix $A_i$ modulo nonzero rational scalar. A successful branch acts on a nonzero tensor $T$ by $A=\bigotimes_i A_i$ and must satisfy $AT=cT'$ for nonzero $c\in\Q$. Normalize the physical branch at each site by $K_i=A_i/\|A_i\|_{\op,\infty}$, where the real operator norm is Euclidean. Real scalar normalization is allowed even when it is irrational. This is an ordinary quantum filter: $K_i^*K_i\preceq I$, and all local successes can be heralded. We do not require the normalized Kraus entries themselves to be rational.
+
+At the infinite place use the Euclidean norm on tensors. At a finite prime $\ell$, use the coordinate maximum of the $\ell$-adic absolute values, with $|\ell|_\ell=\ell^{-1}$; the induced sup-to-sup matrix operator norm is the maximum absolute value of an entry. Define
+\[
+ E_v(A;T)=\frac{\|AT\|_v}{\|T\|_v\prod_i\|A_i\|_{\op,v}}.
+\]
+These are nonzero and at most one. Only $E_\infty^2$ is a physical probability. The $E_\ell$ measure finite lattice loss relative to the specified coordinate structure, and are not Born probabilities at other places. They are invariant under changing any local projective representative and under scaling $T$. We shall distinguish a single successful product branch from a successful separable subchannel containing several branches.
+
+Every rational direction has a primitive integral representative, unique up to sign, by clearing denominators and dividing by the positive greatest common divisor of its entries. If $T,T'$ and all $A_i$ are primitive integral, B\'ezout on the coordinates of $T'$ shows $c\in\Z\setminus\{0\}$. At each prime a primitive array has maximum norm one. Consequently
+\begin{equation}\label{eq:content}
+ E_\ell=\ell^{-v_\ell(|c|)},\qquad \prod_{\ell\ \mathrm{prime}}E_\ell=|c|^{-1}.
+\end{equation}
+In particular perfect finite content means $|c|=1$. For general rational representatives the logarithmic identities are also immediate: if $h(T)=\sum_v\log\|T\|_v$ and $h_{\op}(A_i)=\sum_v\log\|A_i\|_{\op,v}$, the product formula gives
+\[
+ -\log E_\infty-\sum_\ell\log E_\ell=\sum_i h_{\op}(A_i)+h(T)-h(T').
+\]
+Submultiplicativity gives supermultiplicativity of efficiencies under composition, and independent tensor-product branches multiply efficiencies by the multiplicativity of the chosen norms under tensor products. These identities are elementary norm and height bookkeeping, in the spirit of existing Arakelov tensor norm theory \cite{gaudron}; they are not a new general adelic comparison theorem.
+
+\subsection{Exact Pareto envelope for weighted GHZ tensors}
+Let $k\ge3$, $r\ge2$, and $a,b\in\Z_{>0}^r$ be primitive coefficient vectors. Write $T_a=\sum_j a_j e_j^{\otimes k}$ and likewise $T_b$. All local directions are $r\times r$. For a permutation $\pi$ of the input indices, write $a'_j=a_{\pi^{-1}(j)}$ indexed by output and define
+\[
+ \tau_\pi=\max_j \frac{b_j}{a'_j},\qquad L_\pi=\operatorname{lcm}_j\frac{a'_j}{\gcd(a'_j,b_j)}.
+\]
+\begin{theorem}\label{thm:pareto}
+Every exact rational branch is simultaneously dominated, at the real and all finite places, by a branch in the finite list of permutation points
+\[
+ \left(\frac{\|b\|^2}{\|a\|^2\tau_\pi^2},\ \left(\ell^{-v_\ell(L_\pi)}\right)_\ell\right).
+\]
+Every listed point is attained. The Pareto frontier consists exactly of nondominated points after equal points are identified. A permutation point dominates another precisely when its $\tau$ is no larger and its $L$ divides the other's $L$.
+\end{theorem}
+\begin{proof}
+Both diagonal tensors have full one-mode rank, so each local map must be invertible. Flattening onto any pair of sites gives the span of $e_j\otimes e_j$, since the remaining $k-2$ sites are nonempty and all weights nonzero. Invertible local transformations carry the pair space to the target pair space. A nonzero simple tensor in this space has exactly one nonzero diagonal coefficient, by the rank-one condition on its coefficient matrix. Thus the two participating local maps send each input basis vector into the same output coordinate. Repeating with a fixed first site and each other site shows that all maps are monomial with a common permutation. This is the familiar GHZ rigidity \cite{neven,cui}.
+
+Choose primitive integral representatives, with nonzero monomial entries $d_{ij}$ indexed by site and output. Exact output gives $a'_j\prod_i d_{ij}=cb_j$, hence $L_\pi\mid |c|$. The norm of a monomial matrix is its largest absolute entry, so
+\[
+ \prod_i\|A_i\|_{\op,\infty}\ge\max_j\prod_i|d_{ij}|=|c|\tau_\pi.
+\]
+This proves all placewise upper bounds. They are simultaneously attained by assigning the entries $L_\pi b_j/a'_j$ to one party and using the common permutation alone at every other party. These entries are positive integral; any common divisor $g$ divides all $L_\pi b_j$, hence divides $L_\pi$ by primitivity of $b$. Dividing by $g$ then gives an integer satisfying every defining divisibility of $L_\pi$, which forces $g=1$. The output content is exactly $L_\pi$, and the product norm is $L_\pi\tau_\pi$. This proves the envelope and the dominance relation.
+\end{proof}
+A coordinatewise budget $E_\ell\ge \ell^{-v_\ell(D)}$ for an integer $D\ge1$ admits permutation $\pi$ precisely when $L_\pi\mid D$. Optimal $\tau$ under this budget is a bottleneck perfect-matching problem: for each candidate threshold $t=b_j/a_i$, join $i$ to $j$ if $a_i\mid Db_j$ and $b_j/a_i\le t$. The smallest threshold admitting a perfect matching gives the optimal success; the whole Pareto envelope need not have polynomial size. For example $a=(2,3), b=(3,5)$ gives two points $(\tau,L,P)=(5/3,6,306/325)$ and $(5/2,2,136/325)$. Both have $E_2=1/2$, while the former has $E_3=1/3$ and the latter $E_3=1$. Neither dominates the other.
+
+\section{Nonorthogonal shear and prime support}
+Take a prime $p$, $k\ge3$, $V=[e_0,e_0+e_1]$, and define
+\[
+ T=e_0^{\otimes k}+e_1^{\otimes k},\qquad T'=e_0^{\otimes k}+p(e_0+e_1)^{\otimes k}.
+\]
+Both tensors are integral primitive by unimodularity of $V$. Applying $V^{-1}$ to each output and using the previous rigidity, every branch has monomial form $A_i=V\operatorname{diag}(a_i,b_i)P$ with a common permutation $P$. For primitive integral representatives, take absolute values of the coefficients (signs do not affect the norms). Then $a_i,b_i$ are coprime positive integers, $|c|=\prod_i a_i$, and $\prod_i b_i=p|c|$. Conversely every list of positive reduced fractions $r_i=b_i/a_i$ with product $p$ realizes such an exact branch. The squared operator norm of $V\operatorname{diag}(1,r)$ is the larger Gram eigenvalue
+\[
+ \lambda(r)=\frac{1+2r^2+\sqrt{1+4r^4}}{2},\qquad
+ P(r)=\frac{C}{\prod_i\lambda(r_i)},\quad C=\frac{1+2p+2^kp^2}{2}.
+\]
+Here the Gram matrix has diagonal $1,2r^2$, off-diagonal $r$, and determinant $r^2$. The formula for $C$ follows by evaluating the inner products of the two target product summands. Write $\alpha=\log p$, $x_i=\log r_i$, $g(x)=\log\lambda(e^x)$. Then $\sum_i x_i=\alpha$. The identity
+\[
+ g(x)=\log(1+\exp(\operatorname{arsinh}(2e^{2x})))-\log 2
+\]
+exhibits $g$ as strictly convex: the inner function has derivative $2t/\sqrt{1+t^2}$, $t=2e^{2x}$, which is strictly increasing; the outer softplus is increasing and strictly convex. Both second derivatives are strictly positive. Thus the unique real optimum is the equal allocation.
+
+\begin{theorem}\label{thm:prime}
+Let $S$ be a set of primes at which finite loss is allowed, i.e. $E_\ell=1$ for all $\ell\notin S$. Define
+\[
+ P_0=\frac{C}{\lambda(1)^{k-1}\lambda(p)},\qquad P_*=\frac{C}{\lambda(p^{1/k})^k}.
+\]
+Then $P_0<P_*$. The exact supremum over rational directions is:
+\begin{itemize}
+\item $P_0$ for $S=\varnothing$, $S=\{p\}$, or $S=\{q\}$ with $q>p$;
+\item a strictly intermediate attained $P_q\in(P_0,P_*)$ for a single prime $q<p$;
+\item $P_*$ for any $S$ containing two distinct primes, whether or not $p$ belongs to $S$. In this last case the supremum is not attained.
+\end{itemize}
+For any singleton $q\ne p$, $P_q$ is computed by the one-dimensional integer minimization described below.
+\end{theorem}
+\begin{proof}
+Jensen gives $\sum_i g(x_i)\ge k g(\alpha/k)$ with equality only if all $x_i=\alpha/k$. Since $p^{1/k}$ is irrational by unique factorization, no rational tuple attains $P_*$. Perfect finite content forces every $a_i=1$ and exactly one $b_i=p$, giving $P_0$, strictly below the equal optimum.
+
+If $S=\{p\}$, each ratio is $p^{e_i}$ for integers $e_i$ summing to one. Whenever two exponents differ by at least two, shifting one unit from the larger to the smaller strictly decreases $\sum_i g(e_i\alpha)$ by strict convexity. This operation strictly decreases their sum of squares, hence terminates. The balanced list of sum one has a single one and the rest zero. Thus even unrestricted loss at $p$ cannot improve $P_0$.
+
+Let $S=\{q\}$, $q\ne p$, and $\beta=\log q$. All denominators are powers of $q$, and exactly one numerator contains $p$, so up to permutation the logarithms are
+\[
+ x_1=\alpha+m\beta,\quad x_i=f_i\beta\ (i>1),\quad m+\sum_{i>1}f_i=0,
+\]
+where $m,f_i\in\Z$. For fixed $m$, balancing the latter integers gives $t=\lfloor-m/(k-1)\rfloor$, $d=-m-(k-1)t\in\{0,\ldots,k-2\}$ and
+\[
+ P_q=C\exp[-\min_{m\in\Z}H(m)],\quad
+ H(m)=g(\alpha+m\beta)+(k-1-d)g(t\beta)+d g((t+1)\beta).
+\]
+The last two terms are a convex piecewise-linear interpolation at argument $-m/(k-1)$. Together with the first term this is strictly convex, coercive as $m\to\pm\infty$: in either direction one argument or the average ordinary argument tends to $+\infty$, where $g$ diverges, and $g\ge0$. The integer minimum is attained and adjacent comparisons of the equivalent products of algebraic numbers permit a finite convex search. If $q>p$, then any $m\ne0$ produces a coordinate larger than $\alpha$ (the special coordinate for $m>0$, an ordinary positive exponent for $m<0$). A vector with sum $\alpha$ and maximum at least $\alpha>0$ majorizes $(\alpha,0,\ldots,0)$: any smaller leading sorted partial sum would require a negative last entry and the remaining entries nonpositive, contradicting the total. Convexity thus yields the baseline, with equality only at a baseline permutation. If $q<p$, the choice $(\alpha-\beta,\beta,0,\ldots,0)$ is a strict balancing of the baseline vector, yielding a strictly higher success. The attained discrete optimum is strictly below $P_*$ by irrationality.
+
+For any distinct $q,r\in S$, the logarithmic subgroup $\Z\log q+\Z\log r$ is dense: their ratio is irrational by unique factorization, and pigeonhole produces arbitrarily small nonzero subgroup members, whose integer multiples approximate any real number. Approximate $\alpha/k$ independently at the first $k-1$ sites with this subgroup and choose the last logarithm to make the sum $\alpha$. The resulting positive rational ratios have denominators supported within $\{q,r\}$, even if $p\notin S$ (the extra $p$ factor is in the last numerator). Thus continuity supplies $P_*$ as a supremum with no exact rational attainment.
+\end{proof}
+\begin{proposition}[Content growth]\label{prop:gap}
+For fixed $p,k$ there exists an explicit positive constant $K_{p,k}$ such that every rational branch of content $|c|$ satisfies $P_*-P\ge K_{p,k}/|c|^2$.
+\end{proposition}
+\begin{proof}
+At least one denominator $a_j\le |c|^{1/k}$. Nonzero integer numerator gives $|r_j^k-p|\ge a_j^{-k}\ge |c|^{-1}$. Put $x_*=\alpha/k$ and $\phi(x)=g(x)-g(x_*)-g'(x_*)(x-x_*)$. Let $m_0=\min_{|x-x_*|\le1}g''(x)>0$. On that interval the mean-value theorem for $e^{kx}$ gives $|x_j-x_*|\ge(kpe^k |c|)^{-1}$. If all coordinates lie within the interval, Taylor's bound gives $\sum_i\phi(x_i)\ge a/|c|^2$ with $a=m_0/(2k^2p^2e^{2k})$. If some coordinate lies outside, its $\phi$ is at least $m_0/2$ by convexity, a stronger bound. As the linear terms sum to zero, the success deficit equals $P_*[1-\exp(-\sum_i\phi(x_i))]$. Concavity of $1-e^{-au}$ on $[0,1]$ yields the claim with $K_{p,k}=P_*(1-e^{-a})$. We do not claim this exponent is sharp for restricted $S$-unit approximation.
+\end{proof}
+\input{rates-insert.tex}
+
+Ordinary GHZ-class filtering, including nonorthogonal target decompositions, has been extensively studied \cite{acin,cui,blasiak,verstraete}. Our distinction is the finite-place budget on rational directions; the result is not a bound on general LOCC.
+
+\section{General finite-budget threshold decision}
+The following uses a total budget $\prod_\ell E_\ell\ge D^{-1}$, rather than the coordinatewise divisibility budget in the weighted-GHZ section. These conditions are different: the total budget is $|c|\le D$, not necessarily $|c|\mid D$.
+\begin{theorem}\label{thm:decision}
+Fix arbitrary finite source and target dimensions, nonzero primitive integral tensors $T,T'$, integer $D\ge1$, and rational $P_0>0$. It is decidable whether a single exact rational projective branch has content $|c|\le D$ and real success at least $P_0$. If positive success is feasible under the content budget, its supremum is attained.
+\end{theorem}
+\begin{proof}
+Use primitive integer matrices, possibly rectangular. The two thresholds imply
+\[
+ \prod_i\|A_i\|_{\op,\infty}\le R=\frac{D\|T'\|}{\sqrt{P_0}\|T\|}.
+\]
+Each entry of a matrix is bounded by its Euclidean operator norm, by testing a unit coordinate vector and selecting one output coordinate. Every nonzero integer matrix has an entry of magnitude at least one, so each norm is at least one and every entry has absolute value at most $R$. Since $R^2$ is positive rational, the integer bound $B=\lfloor R\rfloor$ is computable by integer comparison of squares. Enumerate the finitely many nonzero primitive integer local matrices with entries in $[-B,B]$. Test exact tensor output $cT'$ and $0<|c|\le D$ by integer arithmetic. For surviving tuples test
+\[
+ c^2\|T'\|^2\ge P_0\|T\|^2\prod_i\lambda_{\max}(A_i^{\mathsf T}A_i).
+\]
+Each largest eigenvalue is real algebraic as the largest root of the corresponding positive-semidefinite integer Gram characteristic polynomial; comparison is decidable by exact real algebraic computation. This finite test is necessary and sufficient. For attainment choose any feasible positive success and a smaller positive rational threshold. The nonempty list above contains every branch with success at least this threshold and has a maximum, which dominates all omitted branches.
+\end{proof}
+This is a bounded-height consequence of the jointly imposed budgets, not a claim of polynomial time, unrestricted rational orbit decidability, or detecting nonempty conversion by a zero success threshold. It differs from asymptotic conversion and error exponents \cite{jensen,bugar}; no collective asymptotics are taken here.
+
+\section{Successful separable subchannels}
+Let $N$ be the source Hilbert dimension, $\rho=TT^{\mathsf T}/\|T\|^2$, and for an allowed exact branch $A$ with primitive content $|c|\le D$ put $K_A=\bigotimes_i A_i/\|A_i\|_{\op,\infty}$, $H_A=K_A^{\mathsf T}K_A$, $p_A=\Tr(\rho H_A)>0$. The matrix $H_A$ is PSD of norm one and has trace at least one. A finite successful subchannel chooses nonnegative weights $q_A$, with product Kraus terms $\sqrt{q_A}K_A$ and $\sum_A q_AH_A\preceq I_N$. Its success probability is $\sum_A q_Ap_A$. This condition expresses complete positivity and trace nonincrease, not separable completeness of the failure complement or implementability by LOCC. The content budget is per successful projective direction and unaffected by the real weights.
+\begin{theorem}\label{thm:subchannel}
+For this model the supremum $V$ of total success is attained, with at most $N(N+1)/2$ successful product branches. The value is real algebraic. For any positive rational $P$ it is decidable whether $V\ge P$.
+\end{theorem}
+\begin{proof}
+If the allowed set of $H_A$ is empty, $V=0$. Otherwise take its compact closure $\mathcal C$ in the real symmetric matrices. Every limit is PSD of norm one and trace at least one. A limit with positive payoff $\Tr(\rho H)>0$ must be an actual allowed element, since an approximating sequence eventually has success above a fixed positive rational threshold and Theorem~\ref{thm:decision} provides a finite set of such directions.
+
+The cone of finite conic combinations from $\mathcal C$ is closed: write a nonzero element as $sX$ with $s\ge0$, $X\in\operatorname{conv}\mathcal C$, which is compact by finite-dimensional Carath\'eodory. The trace lower bound gives $s\le\Tr(sX)$, so a convergent sequence has bounded $s$ and a convergent subsequence of representations. Intersect the cone with $0\preceq X\preceq I_N$ and maximize the continuous linear functional $\Tr(\rho X)$ on this compact nonempty set. Conic Carath\'eodory in the $N(N+1)/2$-dimensional symmetric space represents a maximizer by at most that many members of $\mathcal C$. Remove all members of zero payoff; the objective stays unchanged and the PSD upper budget remains valid. The positive-payoff members are actual allowed directions. Hence the optimum is attained by a finite list, with no extra objective dimension since payoff is linear in $H$.
+
+For each integer $m\ge1$, enumerate the allowed directions with $p_A\ge1/m$ via Theorem~\ref{thm:decision}. Solve the finite optimization above on this list, obtaining $L_m$. The data are algebraic and the feasible set compact since $\sum_A q_A\le N$; PSD can be expressed by all principal minors. Exact quantifier elimination over the real closed field of real algebraic numbers gives the algebraic optimum, including zero for the empty list. Omitting small-payoff branches loses at most $N/m$, so
+\[
+ L_m\le V\le L_m+N/m.
+\]
+Some finite cutoff includes every positive branch of an attained optimum, so $V=L_m$ for that cutoff and is algebraic. To decide $V\ge P$, enumerate $m=1,2,\ldots$ and stop yes if $L_m\ge P$, or no if $L_m+N/m<P$. If $V\ge P$, finite attainment guarantees a yes including equality; otherwise the no condition eventually holds. This does not provide a bound on the terminal $m$ or certify a given cutoff as the exact algebraic value; approximation to any specified error follows from the displayed inequalities.
+\end{proof}
+
+\input{sep-insert.tex}
+
+\section{Perfect-content separable completion of the shear}
+The distinction between the single-branch and multi-branch models is not merely terminological. The nonorthogonal shear allows the following exact construction even under perfect finite budget.
+\begin{theorem}\label{thm:sep}
+For the nonorthogonal shear family there exists a trace-preserving separable channel mapping normalized $T$ deterministically to normalized $T'$, with all nonzero successful product directions having primitive content one. There is no deterministic finite-round LOCC conversion between these states, even with complex local operators and finite-dimensional unentangled local ancillas.
+\end{theorem}
+\begin{proof}
+Let $B_i=V\operatorname{diag}(1,p_i)$, where exactly one $p_i=p$ and others equal one. The raw product maps $T$ to $T'$ with primitive content one. Right-multiply by source product symmetries: common global flip $X^{\otimes k}$, where $X$ interchanges basis vectors, and local sign $Z=\operatorname{diag}(1,-1)$ at an even number of sites. They fix $T$, preserve primitive content, and give $M=k2^k$ raw maps counting multiplicities. Let $G$ be the uniform average of their raw Gram effects. At each site the raw Gram is $\left(\begin{smallmatrix}1&p_i\\p_i&2p_i^2\end{smallmatrix}\right)$. For a computational string of weight $w$, averaging the distinguished site gives $d_w=2^w[1+(p^2-1)w/k]$; averaging the common flip gives $h_w=(d_w+d_{k-w})/2$. Even sign averaging kills all off-diagonal entries except complementary bitstrings: the orthogonal complement over $\mathbb F_2$ of the even sign subspace is spanned by the all-ones string. Each surviving complementary off-diagonal product equals $\prod_i p_i=p$. Thus
+\[
+ G=\operatorname{diag}(h_w)+pX^{\otimes k}.
+\]
+The complementary diagonal values obey $h_w=h_{k-w}$ and $h_w\le h_0=(1+2^kp^2)/2$. For the latter inequality, $2^w+2^{k-w}\le1+2^k$ follows from the nonnegative product $(2^w-1)(2^{k-w}-1)$, and the weighted average of $2^w,2^{k-w}$ with weights $w/k,(k-w)/k$ is at most $2^k$. The complementary $2\times2$ blocks have eigenvalues $h_w\pm p$, hence $\|G\|_{\op}=L=h_0+p=\|T'\|^2/2$; normalized GHZ is an eigenvector with eigenvalue $L$. Scale each raw product Kraus by $1/\sqrt{ML}$, giving success effect $G/L\preceq I$ and success one on the normalized source.
+
+The complement is explicitly separable:
+\[
+ I-G/L=\frac pL (I-X^{\otimes k})+\operatorname{diag}\bigl((h_0-h_w)/L\bigr).
+\]
+The second term is a nonnegative sum of computational product projectors away from the two endpoints. The first is a nonnegative sum of local $X$-eigenbasis product projectors with odd parity of negative signs. All these vectors are orthogonal to GHZ. For each such product vector $u$, a product Kraus proportional to $|0\cdots0\rangle\langle u|$ has the required failure projector as its effect and annihilates GHZ. Summing them completes trace preservation. The failure directions have rational representatives; zero-output branches are not assigned a nonzero conversion content. Thus deterministic SEP is achieved with content one on every successful branch.
+
+For the LOCC obstruction, refine finite-dimensional local operations to Kraus labels so every conditional state is pure. In a deterministic protocol to a full-local-rank target, each positive-probability trajectory has Schmidt rank exactly two across every one-site cut: rank is nonincreasing along each pure trajectory and must end at two. At each node compress the local Schmidt support to two dimensions by isometric coordinates. Each nonzero outcome maps the old support into its new support; zero-probability outcomes annihilate the old support because the reduced density on it is full rank. The compressed Kraus maps obey completeness on that support, giving an equivalent fixed-rank pure-branch protocol. Thus finite local ancillas do not bypass the following obstruction. Any deterministic finite-round protocol reaching a full-local-rank pure target cannot have a nonzero singular local operation on any nonzero-probability branch: the first such operation would occur after invertible previous operations, on a state of full local rank, so its probability would be positive and its rank loss irreversible. Consequently every nonzero complete branch is invertible and of positive probability. After outcome-dependent local corrections, each must map the GHZ source to the target ray by purity. The same pair-space rigidity holds over $\mathbb C$, giving $A_i=V\operatorname{diag}(a_i,b_i)P$ with common permutation and $\prod a_i=c$, $\prod b_i=pc$. Its complete Gram effect has homogeneous-bitstring off-diagonal entry $p|c|^2>0$ (unchanged by simultaneous flip). Summing these positive entries contradicts trace-preserving completeness, whose identity has zero off-diagonal. This excludes deterministic finite-round LOCC, not approximation or arbitrary nondeterministic success.
+\end{proof}
+The role of annihilating, zero-probability product Kraus operators in SEP completion and their difference from finite-round LOCC is known \cite{hebenstreit,gour,gourcorr,turgut,chitambar}; in particular the corrected Gour--Wallach stabilizer characterization concerns SEP1 (invertible product Kraus operators), not arbitrary SEP. The particular all-$k$ perfect-content construction here demonstrates why the single-branch arithmetic tradeoff cannot be promoted to a bound on general separable success. The rational coordinate budget is a stipulated resource constraint, not a physical superselection rule.
+
+\section*{Verification and limitations}
+Forty unique Lean modules passed strict compilation and native replay using Lean 4.34.1 and pinned Mathlib, with clean source-replay receipts. They check actual common monomial rigidity, primitive coefficient and gcd/lcm laws, finite-place norms and rectangular operator bounds, shear convexity and exact signed-twirl matrices, orthogonal integral Gram and cut minors, anticommuting dilations and their flag blocks, quadratic norms and B\'ezout bounds, exact concrete hyperdeterminant examples, dyadic feasibility averaging and rank-two coefficients, the optimality gap norm inequality, and the Kronecker determinant, Gram-trace and integer Nielsen completeness identities, the finite projector B\'ezout implications, relative-norm scalar identity and phase-kickback eigenvector. The complete physical stabilizer circuit semantics, dyadic-face Smith decision, all-place gate-budget theorem, catalyst-stable complexity, the maximal-source field criterion and remaining optimization and asymptotic results are written proofs, not end-to-end machine checked. External synthesis and number-theory results are cited rather than reproved.
+
+The rational-projective models of the appendices fix dimensions and rational directions, whereas the physical gate theorems permit the actual complex gate matrices and finite adaptive circuits. Approximate target conversion is a different resource question. The sharp exponent of the cost of reaching $P_*$ with a fixed pair of allowed primes remains open here.
+
+\paragraph{Acknowledgments.} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with mathematical critique and refinement.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{-0.8pt}
+\bibitem{oai11} OpenAI, \emph{Arithmetic tensor geometry}, OpenAI Math Release preprint, December 11, 2026, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{OpenAI Math preprint}.
+\bibitem{oai14} OpenAI, \emph{Simultaneous adelic comparison and arithmetic tensor geometry}, OpenAI Math Release preprint, December 14, 2026, \href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{OpenAI Math preprint}.
+\bibitem{informational} M. Christandl, \emph{The tensor as an informational resource}, PNAS Nexus 3, pgae254 (2024), arXiv:2311.02190.
+\bibitem{giles} B. Giles and P. Selinger, \emph{Exact synthesis of multiqubit Clifford+$T$ circuits}, Phys. Rev. A 87, 032332 (2013), arXiv:1212.0506.
+\bibitem{kmm} V. Kliuchnikov, D. Maslov and M. Mosca, \emph{Fast and efficient exact synthesis of single qubit unitaries generated by Clifford and T gates}, Quantum Inf. Comput. 13, 607--630 (2013), arXiv:1206.5236.
+\bibitem{amy} M. Amy, A. N. Glaudell, S. M. Li and N. J. Ross, \emph{Improved synthesis of Toffoli-Hadamard circuits}, arXiv:2305.11305.
+\bibitem{paetznick} A. Paetznick and K. M. Svore, \emph{Repeat-until-success: Non-deterministic decomposition of single-qubit unitaries}, Quantum Inf. Comput. 14, 1277--1301 (2014), arXiv:1311.1074.
+\bibitem{bocharov} A. Bocharov, M. Roetteler and K. M. Svore, \emph{Efficient synthesis of universal Repeat-Until-Success quantum circuits}, Phys. Rev. Lett. 114, 080502 (2015), arXiv:1404.5320.
+\bibitem{dehaene} J. Dehaene and B. De Moor, \emph{Clifford group, stabilizer states, and linear and quadratic operations over GF(2)}, Phys. Rev. A 68, 042318 (2003), arXiv:quant-ph/0304125.
+\bibitem{beverland} M. Beverland, E. Campbell, M. Howard and V. Kliuchnikov, \emph{Lower bounds on the non-Clifford resources for quantum computations}, Quantum Sci. Technol. 5, 035009 (2020), arXiv:1904.01124.
+\bibitem{rossselinger} N. J. Ross and P. Selinger, \emph{Optimal ancilla-free Clifford+$T$ approximation of $z$-rotations}, Quantum Inf. Comput. 16, 901--953 (2016), arXiv:1403.2975.
+\bibitem{barnum} H. Barnum and N. Linden, \emph{Monotones and invariants for multi-particle quantum states}, J. Phys. A 34, 6787--6805 (2001), arXiv:quant-ph/0103155.
+\bibitem{osterloh} A. Osterloh and J. Siewert, \emph{Invariant-based entanglement monotones as expectation values and their experimental detection}, arXiv:1003.4862.
+\bibitem{cayley} A. Cayley, \emph{On the theory of linear transformations}, Cambridge Math. J. 4, 193--209 (1845).
+\bibitem{dobes} I. Dobes and N. Jing, \emph{Cayley's first hyperdeterminant is an entanglement measure}, arXiv:2504.15511 (v3, 2026).
+\bibitem{ckw} V. Coffman, J. Kundu and W. K. Wootters, \emph{Distributed entanglement}, Phys. Rev. A 61, 052306 (2000), arXiv:quant-ph/9907047.
+\bibitem{gaudron} E. Gaudron and G. R\'emond, \emph{Minima, pentes et alg\`ebre tensorielle}, arXiv:1109.2812.
+\bibitem{teleport} C. H. Bennett et al., \emph{Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels}, Phys. Rev. Lett. 70, 1895--1899 (1993).
+\bibitem{xuwang} Y. Xu and X. Wang, \emph{Cultivating logical catalysts for fault-tolerant dyadic phase rotations}, arXiv:2606.27358.
+\bibitem{jonathan} D. Jonathan and M. B. Plenio, \emph{Entanglement-assisted local manipulation of pure quantum states}, Phys. Rev. Lett. 83, 3566--3569 (1999), arXiv:quant-ph/9905071.
+\bibitem{nielsen} M. A. Nielsen, \emph{Conditions for a class of entanglement transformations}, Phys. Rev. Lett. 83, 436--439 (1999), arXiv:quant-ph/9811053.
+\bibitem{jensenschack} J. G. Jensen and R. Schack, \emph{A simple algorithm for local conversion of pure states}, Phys. Rev. A 63, 062303 (2001), arXiv:quant-ph/0006049.
+\bibitem{vidal} G. Vidal, \emph{Entanglement of pure states for a single copy}, Phys. Rev. Lett. 83, 1046--1049 (1999), arXiv:quant-ph/9902033.
+\bibitem{neven} A. Neven, D. Gunn, M. Hebenstreit and B. Kraus, \emph{Local Transformations of Multiple Multipartite States}, SciPost Phys. 11, 042 (2021), arXiv:2007.06256.
+\bibitem{cui} W. Cui, W. Helwig and H.-K. Lo, \emph{Bounds on probability of transformations between multi-partite pure states}, Phys. Rev. A 81, 012111 (2010), arXiv:0910.3295.
+\bibitem{acin} A. Ac\'in, E. Jan\'e, W. D\"ur and G. Vidal, \emph{Optimal distillation of a Greenberger-Horne-Zeilinger state}, Phys. Rev. Lett. 85, 4811 (2000), arXiv:quant-ph/0007042.
+\bibitem{blasiak} P. Blasiak, E. Borsuk and M. Markiewicz, \emph{Arbitrary entanglement of three qubits via linear optics}, Sci. Rep. 12, 21596 (2022), doi:10.1038/s41598-022-22835-4.
+\bibitem{verstraete} F. Verstraete, J. Dehaene and B. De Moor, \emph{Normal forms and entanglement measures for multipartite quantum states}, Phys. Rev. A 68, 012103 (2003), arXiv:quant-ph/0105090.
+\bibitem{jensen} A. Jensen and P. Vrana, \emph{The asymptotic spectrum of LOCC transformations}, arXiv:1807.05130.
+\bibitem{bugar} D. Bug\'ar and P. Vrana, \emph{Error exponents for entanglement transformations from degenerations}, arXiv:2409.01130.
+\bibitem{matveev} E. M. Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}, Izv. Math. 64, 1217--1269 (2000), doi:10.1070/IM2000v064n06ABEH000314.
+\bibitem{gour} G. Gour and N. R. Wallach, \emph{Necessary and sufficient conditions for local manipulation of multipartite pure quantum states}, New J. Phys. 13, 073013 (2011), arXiv:1103.5096.
+\bibitem{gourcorr} G. Gour and N. R. Wallach, \emph{Corrigendum: Necessary and sufficient conditions for local manipulation of multipartite pure quantum states}, New J. Phys. 21, 109502 (2019), doi:10.1088/1367-2630/ab4c88.
+\bibitem{turgut} S. Turgut, Y. G\"ul and N. K. Pak, \emph{Deterministic transformations of multipartite entangled states with tensor rank 2}, Phys. Rev. A 81, 012317 (2010), arXiv:0907.3960.
+\bibitem{chitambar} E. Chitambar, D. Leung, L. Man\v cinska, M. Ozols and A. Winter, \emph{Everything You Always Wanted to Know About LOCC (But Were Afraid to Ask)}, Commun. Math. Phys. 328, 303--326 (2014), arXiv:1210.4583.
+\bibitem{hebenstreit} M. Hebenstreit et al., \emph{Measurement outcomes that do not occur and their role in entanglement transformations}, New J. Phys. 23, 033046 (2021), arXiv:1911.00004.
+\end{thebibliography}
+\end{document}
