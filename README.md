@@ -1,8 +1,10 @@
 # Arithmetic obstructions to exact fault-tolerant local entanglement conversion
 
+**Revision of 26 December 2026.** The finite-gate decision theorem distinguishes [Vidal’s bipartite success bound](https://arxiv.org/abs/quant-ph/9902033), the continuous permutation LP for the weighted GHZ family and the exact dyadic-face condition. The complete decision insert is in the reproduction archive.
+
 **Ali Reza Motavalli** · Independent researcher · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X)
 
-Unrefereed preprint, 25 December 2026. [Read the paper (PDF)](Arithmetic-Obstructions-to-Exact-Fault-Tolerant-Local-Entanglement-Conversion.pdf). [Reproduction archive](Exact-Fault-Tolerant-Entanglement-Conversion-Reproduction.zip).
+Unrefereed preprint, 26 December 2026. [Read the paper (PDF)](Arithmetic-Obstructions-to-Exact-Fault-Tolerant-Local-Entanglement-Conversion.pdf). [Reproduction archive](Exact-Fault-Tolerant-Entanglement-Conversion-Reproduction.zip).
 
 Ordinary local entanglement conversion does not determine whether an exact transformation is attainable by a finite Clifford+T gate protocol. This paper studies exact heralded conversion, rather than approximate target preparation, with finite local circuits, measurements, clean ancillary workspace and classical feed-forward.
 
@@ -26,3 +28,7 @@ The author contributed to problem selection, critical interrogation of intermedi
 ## Citation and license
 
 See [CITATION.cff](CITATION.cff). Original scholarly text and accompanying original proof sources are offered under [CC BY 4.0](LICENSE); external dependencies retain their own licenses.
+
+## Revision record
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
